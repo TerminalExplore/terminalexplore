@@ -1,7 +1,15 @@
-<p align='center'>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://profile-views.terminalexplore.workers.dev/card?username=TerminalExplore&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://profile-views.terminalexplore.workers.dev/card?username=TerminalExplore&theme=light">
-    <img align="center" src="https://profile-views.terminalexplore.workers.dev/card?username=TerminalExplore&theme=dark" alt="Terminal stats">
-  </picture>
-</p>
+# Artem
+
+Backend / DevOps, self-taught. Core focus is infrastructure, hardware and network equipment
+
+[![github](assets/button-github.svg)](https://github.com/TerminalExplore)
+[![telegram](assets/button-telegram.svg)](https://t.me/DMsGateBot)
+[![email](assets/button-email.svg)](mailto:artembariev.it@gmail.com)
+
+### Stack
+
+![rust](assets/button-rust.svg)
+![c++](assets/button-cpp.svg)
+![react](assets/button-react.svg)
+![linux](assets/button-linux.svg)
+![networking](assets/button-networking.svg)

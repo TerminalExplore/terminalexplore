@@ -6,6 +6,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "generate": "node scripts/generate-svg.js"
+    "generate": "node scripts/generate-svg.js",
+    "generate:buttons": "node scripts/generate-buttons.js"
   }
 }
