@@ -1,10 +1,11 @@
-// Generates the SVG cards for the profile README:
-//  - stack: compact monochrome cards with circular outline icon badges;
-//  - links/contact: horizontal minimal link cards with the same outline badges.
+// Generates the SVG assets for the profile README:
+//  - thin monochrome chips for the tech stack, projects and contacts;
+//  - small bracketed category labels.
 // Logos come from Simple Icons (CC0, https://simpleicons.org), UI icons from
-// Lucide (ISC, https://lucide.dev). Each card carries its own
-// prefers-color-scheme CSS, so a single SVG works for both themes in pure
-// Markdown. No dependencies — run with `npm run generate:buttons`.
+// Lucide (ISC, https://lucide.dev). Each SVG carries its own
+// prefers-color-scheme CSS and a subset of JetBrains Mono, so it works for
+// both themes in pure Markdown.
+// No dependencies — run with `npm run generate:buttons`.
 
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -30,7 +31,9 @@ const CSS = `
     .sub { fill: #424a53; }
     .glyph { stroke: #4f5862; }
     .glyph-fill { fill: #4f5862; }
-    .arrow { stroke: #4f5862; }
+    .contact-badge { fill: #45627f; fill-opacity: 0.07; stroke: #45627f; stroke-opacity: 0.6; }
+    .contact-glyph { stroke: #45627f; }
+    .contact-glyph-fill { fill: #45627f; }
     @media (prefers-color-scheme: dark) {
       .card { fill: #5f6b76; fill-opacity: 0.10; }
       .border { stroke: #5f6b76; stroke-opacity: 0.4; }
@@ -39,7 +42,17 @@ const CSS = `
       .sub { fill: #b1bac4; }
       .glyph { stroke: #b1bac4; }
       .glyph-fill { fill: #b1bac4; }
-      .arrow { stroke: #b1bac4; }
+      .contact-badge { fill: #9ab3d0; fill-opacity: 0.10; stroke: #9ab3d0; stroke-opacity: 0.7; }
+      .contact-glyph { stroke: #9ab3d0; }
+      .contact-glyph-fill { fill: #9ab3d0; }
+    }`;
+
+const LABEL_CSS = `
+    .faint { fill: #818b98; }
+    .label { fill: #1f2328; }
+    @media (prefers-color-scheme: dark) {
+      .faint { fill: #6e7681; }
+      .label { fill: #e6edf3; }
     }`;
 
 const LOGOS = {
@@ -76,15 +89,8 @@ const STROKE_ICONS = {
   site: `<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />`,
   email: `<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" />`,
   networking: `<rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" />`,
+  repo: `<path d="M18 19a5 5 0 0 1-5-5v8" /><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /><circle cx="13" cy="12" r="2" /><circle cx="20" cy="19" r="2" />`,
 };
-
-function icon(name, x, y, size) {
-  const scale = (size / 24).toFixed(4);
-  if (FILLED_ICONS[name]) {
-    return `<g transform="translate(${x} ${y}) scale(${scale})"><path class="glyph-fill" d="${LOGOS[FILLED_ICONS[name]]}" /></g>`;
-  }
-  return `<g class="glyph" transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${STROKE_ICONS[name]}</g>`;
-}
 
 const LINK_CARDS = [
   { id: "site", title: "SITE", sub: "terminalexplore.org", icon: "site", description: "Website — terminalexplore.org" },
@@ -93,18 +99,30 @@ const LINK_CARDS = [
 ];
 
 const STACK_CARDS = [
-  { id: "rust", title: "RUST", sub: "language", icon: "rust", description: "Stack — Rust" },
-  { id: "csharp", title: "C#", sub: "language", icon: "csharp", description: "Stack — C#" },
-  { id: "go", title: "GO", sub: "language", icon: "go", description: "Stack — Go" },
-  { id: "react", title: "REACT", sub: "frontend", icon: "react", description: "Stack — React" },
-  { id: "postgresql", title: "POSTGRESQL", sub: "database", icon: "postgresql", description: "Stack — PostgreSQL" },
-  { id: "nginx", title: "NGINX", sub: "web server", icon: "nginx", description: "Stack — Nginx" },
-  { id: "linux", title: "LINUX", sub: "operating system", icon: "linux", description: "Stack — Linux" },
-  { id: "bash", title: "BASH", sub: "shell", icon: "bash", description: "Stack — Bash" },
-  { id: "git", title: "GIT", sub: "version control", icon: "git", description: "Stack — Git" },
-  { id: "cicd", title: "CI/CD", sub: "pipelines", icon: "cicd", description: "Stack — CI/CD" },
-  { id: "proxmox", title: "PROXMOX", sub: "virtualization", icon: "proxmox", description: "Stack — Proxmox" },
-  { id: "networking", title: "NETWORKING", sub: "infrastructure", icon: "networking", description: "Stack — Networking" },
+  { id: "rust", title: "RUST", icon: "rust", description: "Stack — Rust" },
+  { id: "csharp", title: "C#", icon: "csharp", description: "Stack — C#" },
+  { id: "go", title: "GO", icon: "go", description: "Stack — Go" },
+  { id: "react", title: "REACT", icon: "react", description: "Stack — React" },
+  { id: "postgresql", title: "POSTGRESQL", icon: "postgresql", description: "Stack — PostgreSQL" },
+  { id: "nginx", title: "NGINX", icon: "nginx", description: "Stack — Nginx" },
+  { id: "linux", title: "LINUX", icon: "linux", description: "Stack — Linux" },
+  { id: "bash", title: "BASH", icon: "bash", description: "Stack — Bash" },
+  { id: "git", title: "GIT", icon: "git", description: "Stack — Git" },
+  { id: "cicd", title: "CI/CD", icon: "cicd", description: "Stack — CI/CD" },
+  { id: "proxmox", title: "PROXMOX", icon: "proxmox", description: "Stack — Proxmox" },
+  { id: "networking", title: "NETWORKING", icon: "networking", description: "Stack — Networking" },
+];
+
+const PROJECT_CARDS = [
+  { id: "wiresprite", title: "WIRESPRITE", sub: "SNMP switch/router monitor", icon: "repo", description: "Project — Wiresprite" },
+  { id: "nullroute", title: "NULLROUTE", sub: "desktop proxy checker", icon: "repo", description: "Project — Nullroute" },
+  { id: "phantom-pro-linux", title: "PHANTOM-PRO-LINUX", sub: "Linux driver for Phantom V2", icon: "repo", description: "Project — phantom-pro-linux" },
+];
+
+const LABELS = [
+  { id: "languages", text: "languages & ui" },
+  { id: "infrastructure", text: "infrastructure & data" },
+  { id: "devops", text: "devops" },
 ];
 
 function escapeXml(str) {
@@ -116,43 +134,51 @@ function escapeXml(str) {
     .replace(/'/g, "&apos;");
 }
 
-function renderStackCard(card) {
-  const W = 150;
-  const H = 56;
+function icon(name, x, y, size, kind = "neutral") {
+  const scale = (size / 24).toFixed(4);
+  const contact = kind === "contact";
+  const strokeCls = contact ? "glyph contact-glyph" : "glyph";
+  const fillCls = contact ? "glyph-fill contact-glyph-fill" : "glyph-fill";
+  if (FILLED_ICONS[name]) {
+    return `<g transform="translate(${x} ${y}) scale(${scale})"><path class="${fillCls}" d="${LOGOS[FILLED_ICONS[name]]}" /></g>`;
+  }
+  return `<g class="${strokeCls}" transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${STROKE_ICONS[name]}</g>`;
+}
+
+function renderChip(card, kind = "neutral") {
+  const H = 34;
+  const TITLE_SIZE = 10;
+  const SUB_SIZE = 9;
+  const titleW = card.title.length * TITLE_SIZE * 0.6 + Math.max(card.title.length - 1, 0) * 0.3;
+  const subW = card.sub ? card.sub.length * SUB_SIZE * 0.6 : 0;
+  const gap = card.sub ? 8 : 0;
+  const W = Math.ceil(38 + titleW + gap + subW + 11);
+  const contact = kind === "contact";
+  const badgeClass = contact ? "badge contact-badge" : "badge";
+  const iconPos = card.icon === "csharp" ? [13.5, 9.5, 15] : [15, 11, 12];
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(card.description)}">
   <style>${fontFace()}
   ${CSS}
   </style>
-  <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" stroke-width="1" />
-  <circle class="badge" cx="28" cy="28" r="15.5" stroke-width="1" />
-  ${icon(card.icon, 19, 19, 18)}
-  <text x="50" y="25" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>
-  <text x="50" y="40" font-family="${FONT_MONO}" font-size="9.2" class="sub">${escapeXml(card.sub)}</text>
+  <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" stroke-width="1" />
+  <circle class="${badgeClass}" cx="21" cy="17" r="10.5" stroke-width="1" />
+  ${icon(card.icon, ...iconPos, kind)}
+  <text x="38" y="20.5" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>${card.sub ? `
+  <text x="${(38 + titleW + 8).toFixed(2)}" y="20.5" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>` : ""}
 </svg>
 `;
 }
 
-function renderLinkCard(card) {
-  const H = 56;
-  const TITLE_SIZE = 11;
-  const SUB_SIZE = 9.2;
-  const titleW = card.title.length * TITLE_SIZE * 0.62;
-  const subW = card.sub.length * SUB_SIZE * 0.6;
-  const W = Math.max(168, Math.ceil(44 + Math.max(titleW, subW) + 30));
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(card.description)}">
+function renderLabel(label) {
+  const full = `[ ${label.text} ]`;
+  const H = 16;
+  const W = Math.ceil(full.length * 6 + 2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(label.text)}">
   <style>${fontFace()}
-  ${CSS}
+  ${LABEL_CSS}
   </style>
-  <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" stroke-width="1" />
-  <circle class="badge" cx="24" cy="28" r="14" stroke-width="1" />
-  ${icon(card.icon, 15, 19, 18)}
-  <text x="44" y="25" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>
-  <text x="44" y="40" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>
-  <g class="arrow" transform="translate(${W - 24} 19)" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 10 10 0" /><path d="M3 0h7v7" />
-  </g>
+  <text x="0" y="12" font-family="${FONT_MONO}" font-size="10" xml:space="preserve"><tspan class="faint">[ </tspan><tspan class="label" font-weight="700">${escapeXml(label.text)}</tspan><tspan class="faint"> ]</tspan></text>
 </svg>
 `;
 }
@@ -160,14 +186,25 @@ function renderLinkCard(card) {
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   FONT_B64 = (await readFile(FONT_FILE)).toString("base64");
-  for (const card of LINK_CARDS) {
-    const file = path.join(OUT_DIR, `button-${card.id}.svg`);
-    await writeFile(file, renderLinkCard(card), "utf8");
-    console.log(`Wrote ${file}`);
-  }
+
   for (const card of STACK_CARDS) {
     const file = path.join(OUT_DIR, `button-${card.id}.svg`);
-    await writeFile(file, renderStackCard(card), "utf8");
+    await writeFile(file, renderChip(card, "neutral"), "utf8");
+    console.log(`Wrote ${file}`);
+  }
+  for (const card of LINK_CARDS) {
+    const file = path.join(OUT_DIR, `button-${card.id}.svg`);
+    await writeFile(file, renderChip(card, "contact"), "utf8");
+    console.log(`Wrote ${file}`);
+  }
+  for (const card of PROJECT_CARDS) {
+    const file = path.join(OUT_DIR, `project-${card.id}.svg`);
+    await writeFile(file, renderChip(card, "neutral"), "utf8");
+    console.log(`Wrote ${file}`);
+  }
+  for (const label of LABELS) {
+    const file = path.join(OUT_DIR, `label-${label.id}.svg`);
+    await writeFile(file, renderLabel(label), "utf8");
     console.log(`Wrote ${file}`);
   }
 }
