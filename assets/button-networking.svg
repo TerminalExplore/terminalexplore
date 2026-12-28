@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="140" height="38" viewBox="0 0 140 38" role="img" aria-label="Stack — Networking">
-  <style>
-    .bg { fill: #ffffff; }
-    .border { stroke: #d0d7de; }
-    .faint { fill: #818b98; }
-    .accent { fill: #000000; }
-    .icon { stroke: #59636e; }
-    .icon-fill { fill: #59636e; }
+  <style>:root {
+      --accent-light: #464E57;
+      --accent-dark: #5C6670;
+    }
+    
+    .bg { fill: var(--accent-light, #59636e); fill-opacity: 0.8; }
+    .border { stroke: var(--accent-light, #4d565f); }
+    .faint { fill: #ffffff; opacity: 0.62; }
+    .accent { fill: #ffffff; }
+    .icon { stroke: #ffffff; }
+    .icon-fill { fill: #ffffff; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1117; }
-      .border { stroke: #30363d; }
-      .faint { fill: #6e7681; }
-      .accent { fill: #ffffff; }
-      .icon { stroke: #8d96a0; }
-      .icon-fill { fill: #8d96a0; }
+      .bg { fill: var(--accent-dark, #8d96a0); }
+      .border { stroke: var(--accent-dark, #8d96a0); }
     }
   </style>
   <rect class="bg border" x="0.5" y="0.5" width="139" height="37" stroke-width="1"/><g transform="translate(12 11) scale(0.6667)"><g class="icon" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
