@@ -89,7 +89,6 @@ const STROKE_ICONS = {
   site: `<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />`,
   email: `<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" />`,
   networking: `<rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" />`,
-  repo: `<path d="M18 19a5 5 0 0 1-5-5v8" /><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /><circle cx="13" cy="12" r="2" /><circle cx="20" cy="19" r="2" />`,
 };
 
 const LINK_CARDS = [
@@ -113,11 +112,6 @@ const STACK_CARDS = [
   { id: "networking", title: "NETWORKING", icon: "networking", description: "Stack — Networking" },
 ];
 
-const PROJECT_CARDS = [
-  { id: "wiresprite", title: "WIRESPRITE", sub: "SNMP switch/router monitor", icon: "repo", description: "Project — Wiresprite" },
-  { id: "nullroute", title: "NULLROUTE", sub: "desktop proxy checker", icon: "repo", description: "Project — Nullroute" },
-  { id: "phantom-pro-linux", title: "PHANTOM-PRO-LINUX", sub: "Linux driver for Phantom V2", icon: "repo", description: "Project — phantom-pro-linux" },
-];
 
 const LABELS = [
   { id: "languages", text: "languages & ui" },
@@ -146,39 +140,40 @@ function icon(name, x, y, size, kind = "neutral") {
 }
 
 function renderChip(card, kind = "neutral") {
-  const H = 34;
-  const TITLE_SIZE = 10;
-  const SUB_SIZE = 9;
+  const H = 42;
+  const TITLE_SIZE = 11.5;
+  const SUB_SIZE = 10;
   const titleW = card.title.length * TITLE_SIZE * 0.6 + Math.max(card.title.length - 1, 0) * 0.3;
   const subW = card.sub ? card.sub.length * SUB_SIZE * 0.6 : 0;
-  const gap = card.sub ? 8 : 0;
-  const W = Math.ceil(38 + titleW + gap + subW + 11);
+  const gap = card.sub ? 9 : 0;
+  const W = Math.ceil(56 + titleW + gap + subW);
   const contact = kind === "contact";
   const badgeClass = contact ? "badge contact-badge" : "badge";
-  const iconPos = card.icon === "csharp" ? [13.5, 9.5, 15] : [15, 11, 12];
+  const iconPos = card.icon === "csharp" ? [14.5, 12.5, 17] : [15.5, 13.5, 15];
+  const subX = (43 + titleW + 9).toFixed(2);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(card.description)}">
   <style>${fontFace()}
   ${CSS}
   </style>
   <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" stroke-width="1" />
-  <circle class="${badgeClass}" cx="21" cy="17" r="10.5" stroke-width="1" />
+  <circle class="${badgeClass}" cx="23" cy="21" r="13" stroke-width="1" />
   ${icon(card.icon, ...iconPos, kind)}
-  <text x="38" y="20.5" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>${card.sub ? `
-  <text x="${(38 + titleW + 8).toFixed(2)}" y="20.5" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>` : ""}
+  <text x="43" y="25.5" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>${card.sub ? `
+  <text x="${subX}" y="25.5" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>` : ""}
 </svg>
 `;
 }
 
 function renderLabel(label) {
   const full = `[ ${label.text} ]`;
-  const H = 16;
-  const W = Math.ceil(full.length * 6 + 2);
+  const H = 18;
+  const W = Math.ceil(full.length * 6.6 + 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(label.text)}">
   <style>${fontFace()}
   ${LABEL_CSS}
   </style>
-  <text x="0" y="12" font-family="${FONT_MONO}" font-size="10" xml:space="preserve"><tspan class="faint">[ </tspan><tspan class="label" font-weight="700">${escapeXml(label.text)}</tspan><tspan class="faint"> ]</tspan></text>
+  <text x="0" y="13.5" font-family="${FONT_MONO}" font-size="11" xml:space="preserve"><tspan class="faint">[ </tspan><tspan class="label" font-weight="700">${escapeXml(label.text)}</tspan><tspan class="faint"> ]</tspan></text>
 </svg>
 `;
 }
@@ -195,11 +190,6 @@ async function main() {
   for (const card of LINK_CARDS) {
     const file = path.join(OUT_DIR, `button-${card.id}.svg`);
     await writeFile(file, renderChip(card, "contact"), "utf8");
-    console.log(`Wrote ${file}`);
-  }
-  for (const card of PROJECT_CARDS) {
-    const file = path.join(OUT_DIR, `project-${card.id}.svg`);
-    await writeFile(file, renderChip(card, "neutral"), "utf8");
     console.log(`Wrote ${file}`);
   }
   for (const label of LABELS) {

@@ -14,12 +14,6 @@
 
 ![](assets/divider.svg)
 
-### Projects:
-
-[![Wiresprite](assets/project-wiresprite.svg)](https://github.com/TerminalExplore/Wiresprite)&nbsp;&nbsp; [![Nullroute](assets/project-nullroute.svg)](https://github.com/TerminalExplore/Nullroute)&nbsp;&nbsp; [![phantom-pro-linux](assets/project-phantom-pro-linux.svg)](https://github.com/TerminalExplore/phantom-pro-linux)
-
-![](assets/divider.svg)
-
 ### Contacts:
 
 [![site](assets/button-site.svg)](https://terminalexplore.org)&nbsp;&nbsp; [![telegram](assets/button-telegram.svg)](https://t.me/DMsGateBot)&nbsp;&nbsp; [![email](assets/button-email.svg)](mailto:artembariev.it@gmail.com)
