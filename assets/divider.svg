@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 9" role="presentation">
+  <style>
+    .line { stroke: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #30363d; }
+    }
+  </style>
+  <line class="line" x1="0" y1="4.5" x2="880" y2="4.5" stroke-width="1" vector-effect="non-scaling-stroke" />
+</svg>

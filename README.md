@@ -1,13 +1,13 @@
-![terminalexplore](assets/header.svg)
+### Tech Stack:
 
----
+![rust](assets/button-rust.svg)&nbsp;&nbsp;![csharp](assets/button-csharp.svg)&nbsp;&nbsp;![go](assets/button-go.svg)&nbsp;&nbsp;![react](assets/button-react.svg)&nbsp;&nbsp;![postgresql](assets/button-postgresql.svg)
 
-### Stack
+![nginx](assets/button-nginx.svg)&nbsp;&nbsp;![linux](assets/button-linux.svg)&nbsp;&nbsp;![bash](assets/button-bash.svg)&nbsp;&nbsp;![git](assets/button-git.svg)&nbsp;&nbsp;![cicd](assets/button-cicd.svg)
 
-![rust](assets/button-rust.svg) ![c++](assets/button-cpp.svg) ![react](assets/button-react.svg) ![linux](assets/button-linux.svg) ![networking](assets/button-networking.svg)
+![proxmox](assets/button-proxmox.svg)&nbsp;&nbsp;![networking](assets/button-networking.svg)
 
----
+![](assets/divider.svg)
 
-### Contact
+### Contacts:
 
-[![site](assets/button-site.svg)](https://terminalexplore.org) [![telegram](assets/button-telegram.svg)](https://t.me/DMsGateBot) [![email](assets/button-email.svg)](mailto:artembariev.it@gmail.com)
+[![site](assets/button-site.svg)](https://terminalexplore.org)&nbsp;&nbsp;[![telegram](assets/button-telegram.svg)](https://t.me/DMsGateBot)&nbsp;&nbsp;[![email](assets/button-email.svg)](mailto:artembariev.it@gmail.com)

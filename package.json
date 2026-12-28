@@ -7,7 +7,6 @@
   },
   "scripts": {
     "generate": "node scripts/generate-svg.js",
-    "generate:buttons": "node scripts/generate-buttons.js",
-    "generate:header": "node scripts/generate-header.js"
+    "generate:buttons": "node scripts/generate-buttons.js"
   }
 }
