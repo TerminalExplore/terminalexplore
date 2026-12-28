@@ -98,18 +98,18 @@ const LINK_CARDS = [
 ];
 
 const STACK_CARDS = [
-  { id: "rust", title: "RUST", icon: "rust", description: "Stack — Rust" },
-  { id: "csharp", title: "C#", icon: "csharp", description: "Stack — C#" },
-  { id: "go", title: "GO", icon: "go", description: "Stack — Go" },
-  { id: "react", title: "REACT", icon: "react", description: "Stack — React" },
-  { id: "postgresql", title: "POSTGRESQL", icon: "postgresql", description: "Stack — PostgreSQL" },
-  { id: "nginx", title: "NGINX", icon: "nginx", description: "Stack — Nginx" },
-  { id: "linux", title: "LINUX", icon: "linux", description: "Stack — Linux" },
-  { id: "bash", title: "BASH", icon: "bash", description: "Stack — Bash" },
-  { id: "git", title: "GIT", icon: "git", description: "Stack — Git" },
-  { id: "cicd", title: "CI/CD", icon: "cicd", description: "Stack — CI/CD" },
-  { id: "proxmox", title: "PROXMOX", icon: "proxmox", description: "Stack — Proxmox" },
-  { id: "networking", title: "NETWORKING", icon: "networking", description: "Stack — Networking" },
+  { id: "rust", title: "RUST", sub: "language", icon: "rust", description: "Stack — Rust" },
+  { id: "csharp", title: "C#", sub: "language", icon: "csharp", description: "Stack — C#" },
+  { id: "go", title: "GO", sub: "language", icon: "go", description: "Stack — Go" },
+  { id: "react", title: "REACT", sub: "frontend", icon: "react", description: "Stack — React" },
+  { id: "postgresql", title: "POSTGRESQL", sub: "database", icon: "postgresql", description: "Stack — PostgreSQL" },
+  { id: "nginx", title: "NGINX", sub: "web server", icon: "nginx", description: "Stack — Nginx" },
+  { id: "linux", title: "LINUX", sub: "operating system", icon: "linux", description: "Stack — Linux" },
+  { id: "bash", title: "BASH", sub: "shell", icon: "bash", description: "Stack — Bash" },
+  { id: "git", title: "GIT", sub: "version control", icon: "git", description: "Stack — Git" },
+  { id: "cicd", title: "CI/CD", sub: "pipelines", icon: "cicd", description: "Stack — CI/CD" },
+  { id: "proxmox", title: "PROXMOX", sub: "virtualization", icon: "proxmox", description: "Stack — Proxmox" },
+  { id: "networking", title: "NETWORKING", sub: "infrastructure", icon: "networking", description: "Stack — Networking" },
 ];
 
 
@@ -140,40 +140,38 @@ function icon(name, x, y, size, kind = "neutral") {
 }
 
 function renderChip(card, kind = "neutral") {
-  const H = 42;
-  const TITLE_SIZE = 11.5;
-  const SUB_SIZE = 10;
+  const H = 60;
+  const TITLE_SIZE = 13;
+  const SUB_SIZE = 10.5;
   const titleW = card.title.length * TITLE_SIZE * 0.6 + Math.max(card.title.length - 1, 0) * 0.3;
   const subW = card.sub ? card.sub.length * SUB_SIZE * 0.6 : 0;
-  const gap = card.sub ? 9 : 0;
-  const W = Math.ceil(56 + titleW + gap + subW);
+  const W = Math.max(146, Math.ceil(66 + Math.max(titleW, subW)));
   const contact = kind === "contact";
   const badgeClass = contact ? "badge contact-badge" : "badge";
-  const iconPos = card.icon === "csharp" ? [14.5, 12.5, 17] : [15.5, 13.5, 15];
-  const subX = (43 + titleW + 9).toFixed(2);
+  const iconPos = card.icon === "csharp" ? [16.5, 19.5, 21] : [17.5, 20.5, 19];
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(card.description)}">
   <style>${fontFace()}
   ${CSS}
   </style>
-  <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" stroke-width="1" />
-  <circle class="${badgeClass}" cx="23" cy="21" r="13" stroke-width="1" />
+  <rect class="card border" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" stroke-width="1" />
+  <circle class="${badgeClass}" cx="27" cy="30" r="17" stroke-width="1" />
   ${icon(card.icon, ...iconPos, kind)}
-  <text x="43" y="25.5" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>${card.sub ? `
-  <text x="${subX}" y="25.5" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>` : ""}
+  <text x="54" y="27" font-family="${FONT_MONO}" font-size="${TITLE_SIZE}" font-weight="700" letter-spacing="0.3" class="title">${escapeXml(card.title)}</text>${card.sub ? `
+  <text x="54" y="43" font-family="${FONT_MONO}" font-size="${SUB_SIZE}" class="sub">${escapeXml(card.sub)}</text>` : ""}
 </svg>
 `;
 }
 
 function renderLabel(label) {
   const full = `[ ${label.text} ]`;
-  const H = 18;
-  const W = Math.ceil(full.length * 6.6 + 2);
+  const H = 20;
+  const W = Math.ceil(full.length * 7.2 + 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(label.text)}">
   <style>${fontFace()}
   ${LABEL_CSS}
   </style>
-  <text x="0" y="13.5" font-family="${FONT_MONO}" font-size="11" xml:space="preserve"><tspan class="faint">[ </tspan><tspan class="label" font-weight="700">${escapeXml(label.text)}</tspan><tspan class="faint"> ]</tspan></text>
+  <text x="0" y="15" font-family="${FONT_MONO}" font-size="12" xml:space="preserve"><tspan class="faint">[ </tspan><tspan class="label" font-weight="700">${escapeXml(label.text)}</tspan><tspan class="faint"> ]</tspan></text>
 </svg>
 `;
 }
